@@ -31,6 +31,7 @@ def main():
     player = Player(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 
     Shot.containers = (shots, updatable, drawable)
+    shot = Shot(-100, -100)  # off-screen initial position
     
 
     while True:
@@ -50,6 +51,11 @@ def main():
                 print("Game over!")
                 sys.exit()
                 return
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
         
         for obj in drawable:
             obj.draw(screen)
